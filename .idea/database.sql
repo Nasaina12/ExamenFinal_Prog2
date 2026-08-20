@@ -1,3 +1,43 @@
-CREATE DATABASE cash
+\set ON_ERROR_STOP on
 
-\c cash
+SELECT 'CREATE DATABASE cashflow_db'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'cashflow_db')\gexec
+
+\connect cashflow_db
+
+CREATE TABLE IF NOT EXISTS users (
+    id VARCHAR(50) PRIMARY KEY,
+    firstName VARCHAR(100) NOT NULL,
+    lastName VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    phone VARCHAR(20)
+);
+
+CREATE TABLE IF NOT EXISTS expenseFrequency (
+    id INT PRIMARY KEY,
+    name VARCHAR(20) CHECK (name IN ('NONE', 'MONTHLY', 'WEEKLY', 'YEARLY')) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS cashFlow (
+    id VARCHAR(50) PRIMARY KEY,
+    userId VARCHAR(50) NOT NULL,
+    createdAt TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    amount DECIMAL(10, 2) NOT NULL,
+    type VARCHAR(20) CHECK (type IN ('DONATION', 'EXPENSE')) NOT NULL,
+    FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS donation (
+    cashFlowId VARCHAR(50) PRIMARY KEY,
+    comment TEXT,
+    FOREIGN KEY (cashFlowId) REFERENCES CashFlow(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS expense (
+    cashFlowId VARCHAR(50) PRIMARY KEY,
+    reason VARCHAR(255) NOT NULL,
+    frequencyId INT,
+    FOREIGN KEY (cashFlowId) REFERENCES CashFlow(id) ON DELETE CASCADE,
+    FOREIGN KEY (frequencyId) REFERENCES ExpenseFrequency(id)
+);
+

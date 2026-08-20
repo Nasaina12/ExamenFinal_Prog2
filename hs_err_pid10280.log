@@ -1,0 +1,410 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 65536 bytes. Error detail: Failed to commit metaspace.
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Unscaled Compressed Oops mode in which the Java heap is
+#     placed in the first 4GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 4GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (virtualSpaceNode.cpp:113), pid=10280, tid=17088
+#
+# JRE version:  (26.0.2+10) (build )
+# Java VM: OpenJDK 64-Bit Server VM (26.0.2+10, mixed mode, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 --enable-native-access=ALL-UNNAMED 
+
+Host: Intel(R) Core(TM) i3-10110U CPU @ 2.10GHz, 4 cores, 3G,  Windows 10 , 64 bit Build 19041 (10.0.19041.5915)
+Time: Thu Aug 20 12:04:37 2026 elapsed time: 0.036667 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000023fc4e39720):  JavaThread "Unknown thread" [_thread_in_vm, id=17088, stack(0x00000077a1d00000,0x00000077a1e00000) (1024K)]
+
+Stack: [0x00000077a1d00000,0x00000077a1e00000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x7dcd79]  (no source info available)
+V  [jvm.dll+0x7a98ad]  (no source info available)
+V  [jvm.dll+0xa461e0]  (no source info available)
+V  [jvm.dll+0xa48631]  (no source info available)
+V  [jvm.dll+0xa48d43]  (no source info available)
+V  [jvm.dll+0x312fe6]  (no source info available)
+V  [jvm.dll+0xa42fae]  (no source info available)
+V  [jvm.dll+0x779be4]  (no source info available)
+V  [jvm.dll+0x779c4a]  (no source info available)
+V  [jvm.dll+0x77c544]  (no source info available)
+V  [jvm.dll+0x77c2d5]  (no source info available)
+V  [jvm.dll+0x2afbf2]  (no source info available)
+V  [jvm.dll+0x77a60e]  (no source info available)
+V  [jvm.dll+0x30deaf]  (no source info available)
+V  [jvm.dll+0x30e3e9]  (no source info available)
+V  [jvm.dll+0x83eed2]  (no source info available)
+V  [jvm.dll+0x83fc7f]  (no source info available)
+V  [jvm.dll+0x47aff2]  (no source info available)
+V  [jvm.dll+0x47b2e0]  (no source info available)
+V  [jvm.dll+0xa09687]  (no source info available)
+V  [jvm.dll+0xa0b539]  (no source info available)
+V  [jvm.dll+0x4737b6]  (no source info available)
+V  [jvm.dll+0x9ee05e]  (no source info available)
+V  [jvm.dll+0x516fc1]  (no source info available)
+V  [jvm.dll+0x518a81]  (no source info available)
+C  [jli.dll+0x5462]  (no source info available)
+C  [ucrtbase.dll+0x21bb2]  (no source info available)
+C  [KERNEL32.DLL+0x17374]  (no source info available)
+C  [ntdll.dll+0x4cc91]  (no source info available)
+
+Lock stack of current Java thread (top to bottom):
+LockStack[0]: [I 
+{0x00000000c2f043a0} - klass: {type array int} - flags: is_cloneable_fast 
+
+ - length: 0
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x0000023fc4ea1260, length=1, elements={
+0x0000023fc4e39720
+}
+
+Java Threads: ( => current thread )
+=>0x0000023fc4e39720 JavaThread "Unknown thread"             [_thread_in_vm, id=17088, stack(0x00000077a1d00000,0x00000077a1e00000) (1024K)]
+Total: 1
+
+Other Threads:
+  0x0000023fe271c990 WatcherThread "VM Periodic Task Thread"        [id=4192, stack(0x00000077a2400000,0x00000077a2500000) (1024K)]
+  0x0000023fc4e660d0 WorkerThread "GC Thread#0"                     [id=6992, stack(0x00000077a1e00000,0x00000077a1f00000) (1024K)]
+  0x0000023fc4e72b90 ConcurrentGCThread "G1 Main Marker"            [id=2796, stack(0x00000077a1f00000,0x00000077a2000000) (1024K)]
+  0x0000023fc4e73720 WorkerThread "G1 Conc#0"                       [id=14348, stack(0x00000077a2000000,0x00000077a2100000) (1024K)]
+  0x0000023fc4e99d50 WorkerThread "G1 Refinement Workers#0"         [id=1804, stack(0x00000077a2200000,0x00000077a2300000) (1024K)]
+  0x0000023fc4e984d0 ConcurrentGCThread "G1 Refine Control"         [id=14964, stack(0x00000077a2100000,0x00000077a2200000) (1024K)]
+  0x0000023fc4e9a570 ConcurrentGCThread "G1 Service"                [id=8328, stack(0x00000077a2300000,0x00000077a2400000) (1024K)]
+Total: 7
+
+Threads with active compile tasks:
+Total: 0
+
+VM state: not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x00007ff88403f988] Metaspace_lock - owner thread: 0x0000023fc4e39720
+
+Heap address: 0x00000000c2800000, size: 984 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) not mapped
+Compressed class space mapped at: 0x000000002e000000-0x000000006e000000, reserved size: 1073741824
+UseCompressedClassPointers 1, UseCompactObjectHeaders 0
+Narrow klass pointer bits 32, Max shift 3
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0
+Encoding Range: [0x0000000000000000 - 0x0000000100000000), (4294967296 bytes)
+Klass Range:    [0x000000002e000000 - 0x000000006e000000), (1073741824 bytes)
+Klass ID Range:  [771751936 - 1845493753) (1073741817)
+No protection zone.
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 5 size 8 Array Of Cards #cards 10 size 36 Howl #buckets 4 coarsen threshold 1843 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 2048
+ CPUs: 4 total, 4 available
+ Memory: 3933M
+ Large Page Support: Disabled
+ NUMA Support: Disabled
+ Compressed Oops: Enabled (32-bit)
+ Heap Region Size: 1M
+ Heap Min Capacity: 8M
+ Heap Initial Capacity: 8M
+ Heap Max Capacity: 984M
+ Pre-touch: Disabled
+ Parallel Workers: 4
+ Concurrent Workers: 1
+ Concurrent Refinement Workers: 4
+ Periodic GC: Disabled
+
+Heap:
+ garbage-first heap   total reserved 1007616K, committed 8192K, used 0K [0x00000000c2800000, 0x0000000100000000)
+  region size 1M, 1 eden (1M), 0 survivor (0M), 0 old (0M), 0 humongous (0M), 7 free (7M)
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, TAMS=top-at-mark-start, PB=parsable bottom
+|    0|0x00000000c2800000, 0x00000000c2800000, 0x00000000c2900000|  0%| F|  |TAMS 0x00000000c2800000| PB 0x00000000c2800000| Untracked |  0
+|    1|0x00000000c2900000, 0x00000000c2900000, 0x00000000c2a00000|  0%| F|  |TAMS 0x00000000c2900000| PB 0x00000000c2900000| Untracked |  0
+|    2|0x00000000c2a00000, 0x00000000c2a00000, 0x00000000c2b00000|  0%| F|  |TAMS 0x00000000c2a00000| PB 0x00000000c2a00000| Untracked |  0
+|    3|0x00000000c2b00000, 0x00000000c2b00000, 0x00000000c2c00000|  0%| F|  |TAMS 0x00000000c2b00000| PB 0x00000000c2b00000| Untracked |  0
+|    4|0x00000000c2c00000, 0x00000000c2c00000, 0x00000000c2d00000|  0%| F|  |TAMS 0x00000000c2c00000| PB 0x00000000c2c00000| Untracked |  0
+|    5|0x00000000c2d00000, 0x00000000c2d00000, 0x00000000c2e00000|  0%| F|  |TAMS 0x00000000c2d00000| PB 0x00000000c2d00000| Untracked |  0
+|    6|0x00000000c2e00000, 0x00000000c2e00000, 0x00000000c2f00000|  0%| F|  |TAMS 0x00000000c2e00000| PB 0x00000000c2e00000| Untracked |  0
+|    7|0x00000000c2f00000, 0x00000000c2f14820, 0x00000000c3000000|  8%| E|CS|TAMS 0x00000000c2f00000| PB 0x00000000c2f00000| Complete  |  0
+
+Card table byte_map: [0x0000023fdee90000,0x0000023fdf080000] _byte_map_base: 0x0000023fde87c000
+Refinement table byte_map: [0x0000023fdf080000,0x0000023fdf270000] _byte_map_base: 0x0000023fdea6c000
+
+Marking Bits: (CMBitMap*) 0x0000023fc4e66850
+ Bits: [0x0000023fdf270000, 0x0000023fe01d0000)
+
+Polling page: 0x0000023fcf630000
+
+Metaspace:
+Metaspace        used 1518K, committed 1536K, reserved 1114112K
+ class space     used 110K, committed 128K, reserved 1048576K
+
+Usage:
+  Non-class:      1.37 MB used.
+      Class:    110.14 KB used.
+       Both:      1.48 MB used.
+
+Virtual space:
+  Non-class space:       64.00 MB reserved,       1.38 MB (  2%) committed,  1 nodes.
+      Class space:        1.00 GB reserved,     128.00 KB ( <1%) committed,  1 nodes.
+             Both:        1.06 GB reserved,       1.50 MB ( <1%) committed. 
+
+Chunk freelists:
+   Non-Class:  12.00 MB
+       Class:  15.75 MB
+        Both:  27.75 MB
+
+MaxMetaspaceSize: unlimited
+CompressedClassSpaceSize: 1.00 GB
+Initial GC threshold: 21.00 MB
+Current GC threshold: 17179869184.00 GB
+CDS: off
+ - commit_granule_bytes: 65536.
+ - commit_granule_words: 8192.
+ - virtual_space_node_default_size: 8388608.
+ - enlarge_chunks_in_place: 1.
+UseCompressedClassPointers 1, UseCompactObjectHeaders 0
+Narrow klass pointer bits 32, Max shift 3
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0
+Encoding Range: [0x0000000000000000 - 0x0000000100000000), (4294967296 bytes)
+Klass Range:    [0x000000002e000000 - 0x000000006e000000), (1073741824 bytes)
+Klass ID Range:  [771751936 - 1845493753) (1073741817)
+No protection zone.
+
+
+Internal statistics:
+
+num_allocs_failed_limit: 0.
+num_arena_births: 2.
+num_arena_deaths: 0.
+num_vsnodes_births: 2.
+num_vsnodes_deaths: 0.
+num_space_committed: 24.
+num_space_uncommitted: 0.
+num_chunks_returned_to_freelist: 0.
+num_chunks_taken_from_freelist: 2.
+num_chunk_merges: 0.
+num_chunk_splits: 2.
+num_chunks_enlarged: 0.
+num_inconsistent_stats: 0.
+
+CodeHeap 'non-profiled nmethods': size=120064Kb used=0Kb max_used=0Kb free=120064Kb
+ bounds [0x0000023fd7130000, 0x0000023fd73a0000, 0x0000023fde670000]
+CodeHeap 'profiled nmethods': size=120064Kb used=0Kb max_used=0Kb free=120064Kb
+ bounds [0x0000023fcf650000, 0x0000023fcf8c0000, 0x0000023fd6b90000]
+CodeHeap 'non-nmethods': size=5760Kb used=167Kb max_used=344Kb free=5592Kb
+ bounds [0x0000023fd6b90000, 0x0000023fd6e00000, 0x0000023fd7130000]
+CodeCache: size=245888Kb, used=167Kb, max_used=344Kb, free=245720Kb
+ total_blobs=35, nmethods=0, adapters=10, full_count=0
+Compilation: enabled, stopped_count=0, restarted_count=0
+
+Compilation events (0 events):
+No events
+
+GC Heap Usage History (0 events):
+No events
+
+Metaspace Usage History (0 events):
+No events
+
+Dll operation events (2 events):
+Event: 0.007 Attempting to load shared library C:\Users\USER\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin\java.dll
+Event: 0.011 Loaded shared library C:\Users\USER\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin\java.dll
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (20 events):
+Event: 0.033 Loading class jdk/internal/vm/vector/VectorSupport
+Event: 0.034 Loading class jdk/internal/vm/vector/VectorSupport done
+Event: 0.034 Loading class jdk/internal/vm/vector/VectorSupport$VectorPayload
+Event: 0.034 Loading class jdk/internal/vm/vector/VectorSupport$VectorPayload done
+Event: 0.034 Loading class jdk/internal/vm/vector/VectorSupport$Vector
+Event: 0.034 Loading class jdk/internal/vm/vector/VectorSupport$Vector done
+Event: 0.034 Loading class jdk/internal/vm/vector/VectorSupport$VectorMask
+Event: 0.034 Loading class jdk/internal/vm/vector/VectorSupport$VectorMask done
+Event: 0.034 Loading class jdk/internal/vm/vector/VectorSupport$VectorShuffle
+Event: 0.034 Loading class jdk/internal/vm/vector/VectorSupport$VectorShuffle done
+Event: 0.034 Loading class jdk/internal/vm/FillerObject
+Event: 0.034 Loading class jdk/internal/vm/FillerObject done
+Event: 0.035 Loading class java/lang/NullPointerException
+Event: 0.035 Loading class java/lang/NullPointerException done
+Event: 0.035 Loading class java/lang/ArithmeticException
+Event: 0.035 Loading class java/lang/ArithmeticException done
+Event: 0.035 Loading class java/lang/ArrayIndexOutOfBoundsException
+Event: 0.035 Loading class java/lang/IndexOutOfBoundsException
+Event: 0.035 Loading class java/lang/IndexOutOfBoundsException done
+Event: 0.035 Loading class java/lang/ArrayIndexOutOfBoundsException done
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Memory protections (0 events):
+No events
+
+Nmethod flushes (0 events):
+No events
+
+Events (1 events):
+Event: 0.013 Thread 0x0000023fc4e39720 Thread added: 0x0000023fc4e39720
+
+
+Dynamic libraries:
+0x00007ff690b00000 - 0x00007ff690b0e000 	C:\Users\USER\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin\java.exe
+0x00007ff8a89d0000 - 0x00007ff8a8bc8000 	C:\Windows\SYSTEM32\ntdll.dll
+0x00007ff8a6b70000 - 0x00007ff8a6c32000 	C:\Windows\System32\KERNEL32.DLL
+0x00007ff8a66c0000 - 0x00007ff8a69b6000 	C:\Windows\System32\KERNELBASE.dll
+0x00007ff8a64c0000 - 0x00007ff8a65c0000 	C:\Windows\System32\ucrtbase.dll
+0x00007ff8a2610000 - 0x00007ff8a2627000 	C:\Users\USER\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin\jli.dll
+0x00007ff8a25c0000 - 0x00007ff8a25de000 	C:\Users\USER\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin\VCRUNTIME140.dll
+0x00007ff8a7320000 - 0x00007ff8a74c1000 	C:\Windows\System32\USER32.dll
+0x00007ff8a69c0000 - 0x00007ff8a69e2000 	C:\Windows\System32\win32u.dll
+0x00007ff8a8480000 - 0x00007ff8a84ab000 	C:\Windows\System32\GDI32.dll
+0x00007ff890db0000 - 0x00007ff89104b000 	C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.6456_none_60b8a6cb71f64256\COMCTL32.dll
+0x00007ff8a61c0000 - 0x00007ff8a62d9000 	C:\Windows\System32\gdi32full.dll
+0x00007ff8a69f0000 - 0x00007ff8a6a8e000 	C:\Windows\System32\msvcrt.dll
+0x00007ff8a6120000 - 0x00007ff8a61bd000 	C:\Windows\System32\msvcp_win.dll
+0x00007ff8a85e0000 - 0x00007ff8a860f000 	C:\Windows\System32\IMM32.DLL
+0x00007ff8a2600000 - 0x00007ff8a260c000 	C:\Users\USER\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin\vcruntime140_1.dll
+0x00007ff8a1980000 - 0x00007ff8a1a0d000 	C:\Users\USER\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin\msvcp140.dll
+0x00007ff8831a0000 - 0x00007ff88413b000 	C:\Users\USER\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin\server\jvm.dll
+0x00007ff8a7ca0000 - 0x00007ff8a7d51000 	C:\Windows\System32\ADVAPI32.dll
+0x00007ff8a8280000 - 0x00007ff8a831f000 	C:\Windows\System32\sechost.dll
+0x00007ff8a7050000 - 0x00007ff8a7170000 	C:\Windows\System32\RPCRT4.dll
+0x00007ff8a6060000 - 0x00007ff8a6087000 	C:\Windows\System32\bcrypt.dll
+0x00007ff8a8330000 - 0x00007ff8a839b000 	C:\Windows\System32\WS2_32.dll
+0x00007ff8a5ec0000 - 0x00007ff8a5f0b000 	C:\Windows\SYSTEM32\POWRPROF.dll
+0x00007ff88fee0000 - 0x00007ff88ff07000 	C:\Windows\SYSTEM32\WINMM.dll
+0x00007ff8a03f0000 - 0x00007ff8a03fa000 	C:\Windows\SYSTEM32\VERSION.dll
+0x00007ff8a5ea0000 - 0x00007ff8a5eb2000 	C:\Windows\SYSTEM32\UMPDC.dll
+0x00007ff8a4830000 - 0x00007ff8a4842000 	C:\Windows\SYSTEM32\kernel.appcore.dll
+0x00007ff8a2570000 - 0x00007ff8a257a000 	C:\Users\USER\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin\jimage.dll
+0x00007ff89a990000 - 0x00007ff89ab91000 	C:\Windows\SYSTEM32\DBGHELP.DLL
+0x00007ff88f000000 - 0x00007ff88f034000 	C:\Windows\SYSTEM32\dbgcore.DLL
+0x00007ff8a6090000 - 0x00007ff8a6112000 	C:\Windows\System32\bcryptPrimitives.dll
+0x00007ff8a1ba0000 - 0x00007ff8a1bbe000 	C:\Users\USER\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin\java.dll
+0x00007ff8a84b0000 - 0x00007ff8a85db000 	C:\Windows\System32\ole32.dll
+0x00007ff8a6cf0000 - 0x00007ff8a7044000 	C:\Windows\System32\combase.dll
+0x00007ff8a7530000 - 0x00007ff8a7ca0000 	C:\Windows\System32\SHELL32.dll
+
+JVMTI agents: none
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Users\USER\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin;C:\Windows\SYSTEM32;C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.6456_none_60b8a6cb71f64256;C:\Users\USER\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin\server
+
+VM Arguments:
+jvm_args: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 --enable-native-access=ALL-UNNAMED 
+java_command: <unknown>
+java_class_path (initial): <not set>
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     bool AOTAdapterCaching                        = false                                  {diagnostic} {ergonomic}
+     bool AOTInvokeDynamicLinking                  = false                                  {diagnostic} {ergonomic}
+     bool AOTRecordTraining                        = false                                  {diagnostic} {ergonomic}
+     bool AOTReplayTraining                        = false                                  {diagnostic} {ergonomic}
+     bool AOTStubCaching                           = false                                  {diagnostic} {ergonomic}
+     intx CICompilerCount                          = 3                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 1                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 4                                         {product} {ergonomic}
+     uint G1EagerReclaimRemSetThreshold            = 10                                   {experimental} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+     uint G1RemSetArrayOfCardsEntries              = 10                                   {experimental} {ergonomic}
+     uint G1RemSetHowlMaxNumBuckets                = 8                                    {experimental} {ergonomic}
+     uint G1RemSetHowlNumBuckets                   = 4                                    {experimental} {ergonomic}
+   size_t InitialHeapSize                          = 8388608                                   {product} {ergonomic}
+     bool IntelJccErratumMitigation                = true                              {ARCH diagnostic} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MarkStackSizeMax                         = 536870912                                 {product} {ergonomic}
+   size_t MaxHeapSize                              = 1031798784                                {product} {ergonomic}
+   size_t MaxNewSize                               = 618659840                                 {product} {ergonomic}
+ uint64_t MaxRAM                                   = 4124610560                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+   size_t NonNMethodCodeHeapSize                   = 5898240                                {pd product} {ergonomic}
+   size_t NonProfiledCodeHeapSize                  = 122945536                              {pd product} {ergonomic}
+   size_t ProfiledCodeHeapSize                     = 122945536                              {pd product} {ergonomic}
+   size_t ReservedCodeCacheSize                    = 251789312                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 1031798784                             {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseCondCardMark                          = true                                      {product} {ergonomic}
+     bool UseFastUnorderedTimeStamps               = true                                 {experimental} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+      int X86ICacheSync                            = 2                                 {ARCH diagnostic} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Release file:
+<release file has not been read>
+Environment Variables:
+JAVA_HOME=C:\Users\USER\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest
+JAVA_TOOL_OPTIONS=-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+PATH=c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand;c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli;C:\Users\USER\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\gradle\latest\bin;C:\Users\USER\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\maven\latest\bin;C:\Users\USER\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Program Files\Eclipse Adoptium\jdk-21.0.6.7-hotspot\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\Microsoft SQL Server\160\Tools\Binn\;C:\Program Files\Microsoft SQL Server\160\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\Program Files\PuTTY\;C:\Users\USER\AppData\Local\nvm;C:\Program Files\nodejs;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\AppData\Roaming\npm;C:\Program Files\PostgreSQL\18\bin;C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files\apache-maven-3.9.15;C:\Maven\apache-maven-3.9.16\bin;C:\Users\USER\AppData\Local\nvm;C:\Program Files\nodejs;c:\Users\USER\.vscode\extensions\vscjava.vscode-java-debug-0.59.0\bundled\scripts\noConfigScripts
+USERNAME=USER
+LANG=en_US.UTF-8
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 142 Stepping 12, GenuineIntel
+TMP=C:\Users\USER\AppData\Local\Temp
+TEMP=C:\Users\USER\AppData\Local\Temp
+
+
+
+
+Compilation memory statistics disabled.
+
+Periodic native trim disabled
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 10 , 64 bit Build 19041 (10.0.19041.5915)
+OS uptime: 0 days 22:31 hours
+Hyper-V role detected
+
+CPU: total 4 (initial active 4) (2 cores per cpu, 2 threads per core) family 6 model 142 stepping 12 microcode 0xec, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, fma, vzeroupper, clflush, clflushopt, hv, rdtscp, f16c
+Processor Information for the first 4 processors :
+  Max Mhz: 2592, Current Mhz: 2093, Mhz Limit: 2073
+
+Memory: 4k page, system-wide physical 3933M (460M free)
+TotalPageFile size 8029M (AvailPageFile size 5M)
+current process WorkingSet (physical memory assigned to process): 16M, peak: 16M
+current process commit charge ("private bytes"): 63M, peak: 65M
+
+vm_info: OpenJDK 64-Bit Server VM (26.0.2+10) for windows-amd64 JRE (26.0.2+10), built on 2026-07-21T00:00:00Z with MS VC++ 17.12 (VS2022)
+
+END.
